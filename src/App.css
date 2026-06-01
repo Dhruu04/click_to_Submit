@@ -1,0 +1,532 @@
+/* App.css */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* ==========================================
+   THEME VARIABLES
+========================================== */
+:root {
+  /* 1. Classic 90s (Default) */
+  --bg-color: #008080;
+  --win-bg: #C0C0C0;
+  --win-border-light: #FFFFFF;
+  --win-border-dark: #000000;
+  --win-title-bg: #000080;
+  --win-title-text: #FFFFFF;
+  --text-main: #000000;
+  --btn-glow: rgba(0, 255, 0, 0.3);
+}
+
+/* 2. Cyberpunk / Hacker Theme */
+.theme-cyberpunk {
+  --bg-color: #0a0a0a;
+  --win-bg: #111111;
+  --win-border-light: #00ff41;
+  --win-border-dark: #005f15;
+  --win-title-bg: #00ff41;
+  --win-title-text: #000000;
+  --text-main: #00ff41;
+  --btn-glow: rgba(0, 255, 65, 0.8);
+}
+
+/* 3. Vaporwave Theme */
+.theme-vaporwave {
+  --bg-color: #2b00ff;
+  --win-bg: #ffb3ba;
+  --win-border-light: #ffffff;
+  --win-border-dark: #ff1493;
+  --win-title-bg: #00ffff;
+  --win-title-text: #000000;
+  --text-main: #2b00ff;
+  --btn-glow: rgba(0, 255, 255, 0.8);
+}
+
+/* 4. Dark Mode / Stealth Theme */
+.theme-darkmode {
+  --bg-color: #1a1a1a;
+  --win-bg: #333333;
+  --win-border-light: #555555;
+  --win-border-dark: #000000;
+  --win-title-bg: #000000;
+  --win-title-text: #00ffcc;
+  --text-main: #eeeeee;
+  --btn-glow: rgba(0, 255, 204, 0.4);
+}
+
+/* ==========================================
+   CORE STYLES
+========================================== */
+#root {
+  max-width: none !important; margin: 0 !important; padding: 0 !important;
+  width: 100vw; height: 100vh; text-align: left;
+}
+
+body, html {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  user-select: none;
+  
+  /* Forces fonts to look sharp and pixelated instead of modern and blurry */
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+
+  /* Global Pixel Cursors */
+  cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjExR/NCNwAAAA1JREFUGFdjYGBgYAAAAAUAAYoz4wAAAAAASUVORK5CYII='), default !important;
+}
+
+button, .submit-btn, [style*="cursor: pointer"] {
+  cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjExR/NCNwAAAA1JREFUGFdjYGBgYAAAAAUAAYoz4wAAAAAASUVORK5CYII='), pointer !important;
+}
+
+input[type="text"], textarea {
+  cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjExR/NCNwAAAA1JREFUGFdjYGBgYAAAAAUAAYoz4wAAAAAASUVORK5CYII='), text !important;
+}
+
+.win95-bg {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  height: 100vh; width: 100vw; position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.win95-out {
+  background-color: var(--win-bg);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-dark);
+  border-bottom: 2px solid var(--win-border-dark);
+  color: var(--text-main);
+}
+
+.win95-in {
+  background-color: var(--win-bg);
+  border-top: 2px solid var(--win-border-dark);
+  border-left: 2px solid var(--win-border-dark);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  color: var(--text-main);
+}
+
+.win95-title {
+  background-color: var(--win-title-bg);
+  color: var(--win-title-text);
+  padding: 2px 5px; font-weight: bold;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.submit-btn {
+  background-color: var(--win-bg);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-dark);
+  border-bottom: 2px solid var(--win-border-dark);
+  color: var(--text-main);
+  padding: 10px 20px; font-weight: bold; 
+  box-shadow: 0 0 10px var(--btn-glow);
+}
+
+/* THE BUTTON PRESSED STATE */
+.submit-btn:active:not(:disabled), 
+button.win95-out:active:not(:disabled) {
+  border-top: 2px solid var(--win-border-dark);
+  border-left: 2px solid var(--win-border-dark);
+  border-right: 2px solid var(--win-border-light);
+  border-bottom: 2px solid var(--win-border-light);
+  /* A cleaner way to shift the content without breaking custom padding on small buttons */
+  box-sizing: border-box;
+  padding-top: calc(inherit + 1px);
+  padding-left: calc(inherit + 1px);
+}
+
+/* RETRO FOCUS RING */
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 1px dotted var(--text-main) !important;
+  outline-offset: -4px !important; 
+}
+
+/* THEMATIC TEXT HIGHLIGHTING */
+::selection {
+  background-color: var(--win-title-bg);
+  color: var(--win-title-text);
+}
+::-moz-selection {
+  background-color: var(--win-title-bg);
+  color: var(--win-title-text);
+}
+
+/* ==========================================
+   THEME SAFETY OVERRIDES
+========================================== */
+[style*="background-color: white"],
+[style*="background-color:white"] {
+    color: #000000 !important;
+}
+
+[style*="background-color: white"] p[style*="color: white"],
+[style*="background-color:white"] p[style*="color:white"] {
+    color: #FFFFFF !important;
+}
+
+/* ==========================================
+   BLOCKY RETRO SCROLLBARS (Theme-Aware!)
+========================================== */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  /* Using variables so it looks good in Dark Mode/Cyberpunk too! */
+  background: var(--bg-color); 
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVQIW2NkYGD4z8DAwMgAI0AMDA4ABw11qYQAAAAASUVORK5CYII='); 
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--win-bg);
+  border-top: 2px solid var(--win-border-light);
+  border-left: 2px solid var(--win-border-light);
+  border-right: 2px solid var(--win-border-dark);
+  border-bottom: 2px solid var(--win-border-dark);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--win-title-bg);
+}
+
+/* ==========================================
+   CRT MONITOR EFFECTS & IMMERSION
+========================================== */
+.crt-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 999999; pointer-events: none;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+  background-size: 100% 4px;
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.95; }
+}
+
+/* Physical Shake effect for when Widget sabotages the user */
+.error-shake {
+  animation: win95-shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes win95-shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+/* Classic Tooltip Style for hints */
+.win95-tooltip {
+  position: absolute;
+  background-color: #FFFFE1;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  padding: 3px 6px;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+/* ==========================================
+   NEW RETRO FEATURES STYLING
+   ========================================== */
+
+/* 1. Floating bounce animation for Widget */
+@keyframes widget-float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+.widget-floating {
+  animation: widget-float 3s ease-in-out infinite;
+}
+
+/* 2. Typewriter dialogue fade-in */
+@keyframes typewriter-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.speech-bubble-animate {
+  animation: typewriter-fade 0.25s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* 3. Screen Glitch Aberration */
+@keyframes crt-glitch {
+  0% { transform: translate(0) skew(0); filter: contrast(1.1) brightness(1.2); }
+  15% { transform: translate(-3px, 2px) skew(-2deg); filter: contrast(1.5) brightness(1.4) saturate(2); }
+  30% { transform: translate(3px, -1px) skew(1deg); filter: contrast(1.2) brightness(1); }
+  45% { transform: translate(-1px, -2px) skew(-1deg); }
+  60% { transform: translate(0) skew(0); }
+  100% { transform: translate(0) skew(0); }
+}
+.screen-glitched {
+  animation: crt-glitch 0.35s linear;
+}
+
+/* 4. Floppy Write Blinking LED */
+@keyframes floppy-led-flash {
+  0%, 100% { background-color: #004400; box-shadow: none; }
+  50% { background-color: #00FF00; box-shadow: 0 0 8px #00FF00; }
+}
+.floppy-led-writing {
+  animation: floppy-led-flash 0.3s infinite;
+}
+
+/* 5. Blue BIOS Console Styles */
+.bios-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bios-highlight {
+  background-color: #FFFFFF;
+  color: #000080 !important;
+}
+
+/* ==========================================
+   6. EXTRA RETRO MODIFIERS & CUSTOM APP STYLES
+   ========================================== */
+@keyframes widget-spin-anim {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.widget-spinning {
+  animation: widget-spin-anim 2s linear infinite !important;
+}
+
+@keyframes rainbow-bg-anim {
+  0% { background-color: #ff0000; }
+  17% { background-color: #ff7f00; }
+  33% { background-color: #ffff00; }
+  50% { background-color: #00ff00; }
+  67% { background-color: #0000ff; }
+  83% { background-color: #4b0082; }
+  100% { background-color: #ff0000; }
+}
+
+.retro-grid-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(0, 255, 204, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 204, 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center;
+  z-index: 0;
+}
+.retro-grid-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.5) 90%);
+}
+
+.floppy-slot-ui {
+  background-color: #e6e0d4; /* Retro gray-beige plastic */
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #808080;
+  border-bottom: 3px solid #808080;
+  border-radius: 4px;
+  padding: 15px;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ==========================================
+   7. NEW FUN MODIFIERS
+   ========================================== */
+
+/* TURBO_CLICK — submit button hyper-pulse */
+@keyframes turbo-pulse-anim {
+  0%   { transform: scale(1);    box-shadow: 0 0 0px rgba(255,50,50,0); }
+  25%  { transform: scale(1.07); box-shadow: 0 0 12px rgba(255,50,50,0.8); }
+  50%  { transform: scale(0.97); box-shadow: 0 0 6px rgba(255,200,0,0.6); }
+  75%  { transform: scale(1.05); box-shadow: 0 0 14px rgba(255,50,50,0.9); }
+  100% { transform: scale(1);    box-shadow: 0 0 0px rgba(255,50,50,0); }
+}
+.turbo-click-active .submit-btn:not(:disabled) {
+  animation: turbo-pulse-anim 0.6s ease-in-out infinite !important;
+}
+
+/* BIG_FONT — all text inflates */
+.big-font-active {
+  font-size: 140% !important;
+}
+.big-font-active button,
+.big-font-active input,
+.big-font-active select,
+.big-font-active label,
+.big-font-active p,
+.big-font-active span,
+.big-font-active li,
+.big-font-active h1,
+.big-font-active h2,
+.big-font-active h3,
+.big-font-active div {
+  font-size: inherit !important;
+}
+
+/* MATRIX_RAIN — canvas overlay */
+.matrix-rain-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 99998;
+  opacity: 0.18;
+}
+
+/* NYAN_TRAIL — cursor sparkle dots */
+.nyan-trail-dot {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 999999;
+  animation: nyan-dot-fade 0.6s ease-out forwards;
+}
+@keyframes nyan-dot-fade {
+  0%   { opacity: 1;   transform: scale(1) translateY(0px); }
+  100% { opacity: 0;   transform: scale(0.2) translateY(12px); }
+}
+
+/* COFFEE_BREAK — bouncing mug */
+@keyframes coffee-jiggle {
+  0%, 100% { transform: rotate(-5deg) scale(1.05); }
+  50%       { transform: rotate(5deg)  scale(1.1);  }
+}
+.coffee-break-icon {
+  display: inline-block;
+  animation: coffee-jiggle 0.7s ease-in-out infinite;
+  font-size: 48px !important;
+}
+
+/* ==========================================
+   8. BATCH-2 FUN MODIFIERS
+   ========================================== */
+
+/* MIRROR_WORLD — flip entire OS */
+.mirror-world-active {
+  transform: scaleX(-1);
+}
+
+/* TINY_OS — shrink entire OS to 60% */
+.tiny-os-active {
+  transform: scale(0.6);
+  transform-origin: top left;
+}
+
+/* DRUNK_MODE — windows sway gently */
+@keyframes drunk-sway {
+  0%   { transform: rotate(0deg)    translateX(0px); }
+  20%  { transform: rotate(-1.5deg) translateX(-3px); }
+  40%  { transform: rotate(1.2deg)  translateX(4px); }
+  60%  { transform: rotate(-0.8deg) translateX(-2px); }
+  80%  { transform: rotate(1.5deg)  translateX(3px); }
+  100% { transform: rotate(0deg)    translateX(0px); }
+}
+.drunk-mode-active .win95-out:not(.taskbar):not(.start-menu-container):not(.nyan-trail-dot) {
+  animation: drunk-sway 4s ease-in-out infinite !important;
+}
+
+/* INVISIBLE_BTN — hide submit buttons (still clickable) */
+.invisible-submit-active .submit-btn:not(:disabled) {
+  opacity: 0 !important;
+  transition: opacity 0.1s;
+}
+
+/* DEVELOPER — diagonal watermark */
+.developer-watermark {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 99997;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.developer-watermark::before {
+  content: "⚠ DEV BUILD — UNAUTHORISED ACCESS ⚠";
+  font-size: 28px;
+  font-weight: bold;
+  color: rgba(255, 0, 0, 0.12);
+  white-space: nowrap;
+  transform: rotate(-35deg);
+  letter-spacing: 4px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+}
+
+/* DEFRAG — blue retro overlay */
+.defrag-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: #0000AA;
+  color: #AAAAAA;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  padding: 30px 40px;
+  z-index: 999995;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.defrag-overlay h2 {
+  color: #FFFFFF;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.defrag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 10px 0;
+}
+.defrag-block {
+  width: 14px; height: 14px;
+  display: inline-block;
+}
+@keyframes defrag-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* SCREENSAVER — bouncing DVD ball */
+.screensaver-ball {
+  position: fixed;
+  width: 80px;
+  height: 50px;
+  background: linear-gradient(135deg, #ff0080, #00ffcc);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: bold;
+  color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  pointer-events: none;
+  z-index: 99996;
+  box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
+}
+
+/* KONAMI — confetti burst dots */
+.konami-confetti {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 2px;
+  z-index: 999998;
+  animation: confetti-fall 1.2s ease-in forwards;
+}
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: translateY(0)   rotate(0deg); }
+  100% { opacity: 0; transform: translateY(120px) rotate(720deg); }
+}
